@@ -5,157 +5,225 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pulpit to Post</title>
 <meta name="description" content="Post your sermon to YouTube like you already do. Pulpit to Post turns it into a week of quote graphics, captions, a recap and short video clips for your church's Instagram and Facebook.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
+<link rel="stylesheet" href="assets/rd.css">
 <script src="assets/config.js"></script>
 </head>
-<body>
-
-<header class="top"><div class="wrap">
-  <a class="brand" href="./"><i><svg viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><path fill="#C98A1B" d="M50 10L63 25H55.5V46H44.5V25H37Z"/><path fill="#C98A1B" d="M12 52Q30 46 47 54V86Q30 78 12 84Z"/><path fill="#C98A1B" d="M88 52Q70 46 53 54V86Q70 78 88 84Z"/></svg></i>Pulpit to Post</a>
-  <a class="btn primary small" href="setup.html">Get a free sample</a>
-</div></header>
-
-<main>
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow">For churches that livestream or post sermons on YouTube</div>
-    <h1>Your sermon, shared all week.</h1>
-    <p class="lede" style="margin-top:16px">Keep livestreaming or posting your sermon to YouTube like you already do. We turn it into a week of quote graphics, captions, a recap and short video clips, and post them to your church's Instagram and Facebook. Nobody on your staff has to make a thing.</p>
-    <div class="ctas">
-      <a class="btn primary" href="setup.html">Get a free sample from your last sermon</a>
-      <a class="btn ghost" href="#week">See what you get</a>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="sg-bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#5A3E26"/><stop offset=".55" stop-color="#2A1D13"/><stop offset="1" stop-color="#0E0A07"/></radialGradient>
+<linearGradient id="sg-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B8" stop-opacity=".42"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0"/></linearGradient>
+<linearGradient id="sg-lec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3220"/><stop offset="1" stop-color="#1A120B"/></linearGradient>
+<symbol id="stage" viewBox="0 0 160 90">
+<rect width="160" height="90" fill="url(#sg-bg)"/>
+<g stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1.2"><path d="M20 0V90M36 0V90M52 0V90M108 0V90M124 0V90M140 0V90"/></g>
+<circle cx="18" cy="22" r="6" fill="#FFD9A0" opacity=".10"/><circle cx="142" cy="16" r="9" fill="#FFD9A0" opacity=".08"/><circle cx="130" cy="58" r="4" fill="#FFD9A0" opacity=".10"/>
+<path d="M66 0H94L120 90H40Z" fill="url(#sg-beam)"/>
+<circle cx="80" cy="33" r="7.2" fill="#120C08"/>
+<path d="M60 64Q61 45 80 43Q99 45 100 64Z" fill="#120C08"/>
+<path d="M78 52L73 44" stroke="#120C08" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M62 54H98L94 90H66Z" fill="url(#sg-lec)"/><path d="M62 54H98" stroke="#C98A1B" stroke-opacity=".55" stroke-width="1"/>
+</symbol></defs></svg><header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#14213D"/><g fill="#C98A1B" transform="translate(14 14) scale(.72)"><path d="M50 10L63 25H55.5V46H44.5V25H37Z"/><path d="M12 52Q30 46 47 54V86Q30 78 12 84Z"/><path d="M88 52Q70 46 53 54V86Q70 78 88 84Z"/></g></svg><span>Pulpit <em>to</em> Post</span></a><nav aria-label="Main"><a href="index.html#week">The week</a><a href="index.html#feeds">Examples</a><a href="index.html#care">Trust</a><a href="index.html#pricing">Pricing</a><a href="index.html#questions">Questions</a></nav><a class="btn btn-marker btn-sm" href="setup.html">Free sample</a></div></header><main>
+<section class="hero church" aria-labelledby="hero-title"><div class="wrap">
+  <div class="hero-head">
+    <div>
+      <div class="live mono"><i aria-hidden="true"></i>For churches that livestream or post sermons on YouTube</div>
+      <h1 id="hero-title"><span class="voice">Preach it once.</span><span class="post">Share it all week.</span></h1>
     </div>
-    <p class="note">Free sample, no payment info. $79/month after that, cancel anytime. Livestream? Your week of posts is usually ready a few hours after the service.</p>
+    <div class="hero-side">
+      <p class="lede">Keep livestreaming or posting your sermon to YouTube like you already do. We turn it into a week of quote graphics, captions, a recap and short video clips, and post them to your church's Instagram and Facebook. Nobody on your staff has to make a thing.</p>
+      <div class="ctas"><a class="btn btn-marker" href="setup.html">Get a free sample <span class="arr">→</span></a><a class="btn btn-line" href="#week">See what you get</a></div>
+      <p class="fine">Free sample, no payment info. $79/month after that, cancel anytime. Livestream? Your week of posts is usually ready a few hours after the service.</p>
+    </div>
   </div>
-  <div class="stack" aria-hidden="true">
-    <img src="assets/ex-quote.jpg" alt="">
-    <img src="assets/ex-clip.jpg" alt="">
+
+  <div class="machine" aria-label="How one sermon becomes a week of posts">
+    <div class="sheet" id="sheet">
+      <div class="sheet-head"><b>Faith That Works <span style="font-weight:400;color:var(--muted)">· James 2:14–26</span></b><span class="mono">Transcript</span></div>
+      <div class="tline dim" data-ts="00:17:48"><span class="ts">00:17:48</span><span>James isn't asking whether you believe. He's asking what your belief is doing.</span></div>
+      <div class="tline " data-ts="00:18:09"><span class="ts">00:18:09</span><span><span class="hl" data-step="tue">Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday.</span></span></div>
+      <div class="tline " data-ts="00:24:37"><span class="ts">00:24:37</span><span>So here&#8217;s where James is going. <span class="hl" data-step="wed">Faith shows itself. Faith serves others. Faith keeps going.</span></span></div>
+      <div class="tline " data-ts="00:31:15"><span class="ts">00:31:15</span><span><span class="hl" data-step="thu">Grace saves us. Then grace puts us to work.</span> That&#8217;s not extra credit.</span></div>
+      <div class="tline " data-ts="00:36:52"><span class="ts">00:36:52</span><span><span class="hl" data-step="fri">You can&#x27;t love people you&#x27;re not willing to be interrupted by.</span></span></div>
+      <div class="scrub mono"><span id="scrub-t">00:00:00</span><span class="bar"><i id="scrub-bar"></i></span><span>42:10</span></div>
+    </div>
+    <div class="rail">
+      <div class="rail-head mono"><span>One sermon → this week</span><span>Instagram + Facebook</span></div>
+      <div class="days" id="days">
+        <div class="day" data-day="mon"><div class="dl"><b>Mon</b><span class="mono src">← whole sermon</span></div><div class="tile"><div class="pc"><div class="post p-recap" role="img" aria-label="Facebook sermon recap post"><div class="fbh"><span class="av"><span>CH</span></span><span><b>Cedar Hill Church</b><small>Monday · Sermon recap</small></span></div><div class="txt">This Sunday in James 2, Pastor Daniel asked what our faith is actually doing. Three things to carry into the week…</div><div class="img"><div class="eb">Sermon recap</div><h5>Faith That Works</h5><span class="badge" aria-hidden="true"><span>CH</span></span></div><div class="acts"><span>Like</span><span>Comment</span><span>Share</span></div></div></div></div></div>
+        <div class="day" data-day="tue"><div class="dl"><b>Tue</b><span class="mono src">← 00:18:09</span></div><div class="tile"><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday."><div class="qm">“</div><blockquote>Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></div>
+        <div class="day" data-day="wed"><div class="dl"><b>Wed</b><span class="mono src">← 00:24:37</span></div><div class="tile"><div class="pc"><div class="post p-outline" role="img" aria-label="Main points graphic for Faith That Works"><div class="eb">James 2:14–26</div><h4>Faith That Works</h4><ol><li><i>1</i><span><b>Faith shows itself</b><small>James 2:14–17</small></span></li><li><i>2</i><span><b>Faith serves others</b><small>James 2:18–24</small></span></li><li><i>3</i><span><b>Faith keeps going</b><small>James 2:25–26</small></span></li></ol><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></div>
+        <div class="day" data-day="thu"><div class="dl"><b>Thu</b><span class="mono src">← 00:31:15 clip</span></div><div class="tile"><div class="pc"><div class="post p-reel" role="img" aria-label="Vertical sermon clip with word-by-word captions"><div class="eb">James 2:14–26</div><h4>Faith That Works</h4><div class="by">Pastor Daniel Reyes</div><svg class="stage" viewBox="0 0 160 90" aria-hidden="true"><use href="#stage"/></svg><div class="cap" data-text="Grace saves us. Then grace puts us to work. That&#x27;s not extra credit. That&#x27;s the Christian life.">Grace saves us. Then</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></div>
+        <div class="day" data-day="fri"><div class="dl"><b>Fri</b><span class="mono src">← 00:36:52</span></div><div class="tile"><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: You can&#x27;t love people you&#x27;re not willing to be interrupted by."><div class="qm">“</div><blockquote>You can&#x27;t love people you&#x27;re not willing to be interrupted by.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></div>
+        <div class="day" data-day="sat"><div class="dl"><b>Sat</b><span class="mono src">← service times</span></div><div class="tile"><div class="pc"><div class="post p-invite" role="img" aria-label="Sunday invite graphic"><div class="eb">This Sunday</div><h4>Join us<br>at 10am</h4><p>Cedar Hill Church<br>Sundays at 10am</p><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot mono"><span>Example church and sample text. Your posts use your pastor's actual words.</span><a href="#week" style="text-decoration:none">The order of the week ↓</a></div>
+</div></section>
+<section class="band" aria-labelledby="problem-title"><div class="wrap problem">
+  <div>
+    <div class="kicker mono">The problem</div>
+    <h2 id="problem-title" class="big">Sunday's message deserves more than <b>one Sunday.</b></h2>
+  </div>
+  <div class="body">
+    <p>Your pastor spends hours on every sermon. Then it goes up on YouTube and most of the week, your church's Instagram and Facebook stay quiet, because someone would have to</p>
+    <p class="chores mono"><span class="strike">rewatch it</span><span class="strike">pick the best lines</span><span class="strike">design graphics</span><span class="strike">cut clips</span><span class="strike">write captions</span></p>
+    <p>Most churches don't have that person, and the ones that do are stretched thin.</p>
+    <p style="color:var(--ink);font-weight:600">Pulpit to Post does that work for you, every week, from the video you already post.</p>
   </div>
 </div></section>
-
-<section class="wash"><div class="wrap narrow">
-  <div class="eyebrow">The problem</div>
-  <h2>Sunday's message deserves more than one Sunday.</h2>
-  <p>Your pastor spends hours on every sermon. Then it goes up on YouTube and most of the week, your church's Instagram and Facebook stay quiet, because someone would have to rewatch it, pick the best lines, design graphics, cut clips and write captions. Most churches don't have that person, and the ones that do are stretched thin.</p>
-  <p>Pulpit to Post does that work for you, every week, from the video you already post.</p>
+<section class="band band-stone" aria-labelledby="run-title"><div class="wrap">
+  <div class="kicker mono">How it works</div>
+  <h2 id="run-title" class="h2">You preach. <span class="voice">We handle the rest.</span></h2>
+  <ol class="run">
+    <li><span class="n">1</span><h3>Get a free sample</h3><p>A 1-minute form. Usually within a few hours, we email you a private page with posts made from your most recent sermon. Nothing gets posted.</p><span class="t mono">Free · no payment info</span></li>
+    <li><span class="n">2</span><h3>Subscribe if you like it</h3><p>$79/month through Stripe. No setup fee, no contract.</p><span class="t mono">$79 / month</span></li>
+    <li><span class="n">3</span><h3>Connect your pages</h3><p>One time, about 5 minutes. You approve access on Facebook's own screen. You never share a password.</p><span class="t mono">Once · about 5 min</span></li>
+    <li><span class="n">4</span><h3>Keep preaching</h3><p>When a new sermon shows up on your YouTube channel, the week's posts are made and scheduled. If you livestream, they're usually ready within a few hours of the stream ending.</p><span class="t mono">Every week</span></li>
+  </ol>
 </div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow">How it works</div>
-  <h2>You preach. We handle the rest.</h2>
-  <div class="grid g4" style="margin-top:20px">
-    <div class="card step"><div class="n">1</div><h3>Get a free sample</h3><p>A 1-minute form. Usually within a few hours, we email you a private page with posts made from your most recent sermon. Nothing gets posted.</p></div>
-    <div class="card step"><div class="n">2</div><h3>Subscribe if you like it</h3><p>$79/month through Stripe. No setup fee, no contract.</p></div>
-    <div class="card step"><div class="n">3</div><h3>Connect your pages</h3><p>One time, about 5 minutes. You approve access on Facebook's own screen. You never share a password.</p></div>
-    <div class="card step"><div class="n">4</div><h3>Keep preaching</h3><p>When a new sermon shows up on your YouTube channel, the week's posts are made and scheduled. If you livestream, they're usually ready within a few hours of the stream ending.</p></div>
+<section class="band" id="week" aria-labelledby="week-title"><div class="wrap program">
+  <div class="program-left">
+    <div class="kicker mono">Every week</div>
+    <h2 id="week-title" class="h2">The order <span class="voice">of the week</span></h2>
+    <p class="lede2">A week of posts from one sermon. Built from your sermon, in your church's colors, with your logo.</p>
+    <p class="note">If your sermon goes up later in the week, the same posts are fit into the days that are left.</p>
   </div>
+  <ol class="prog">
+    <li class="sun"><span class="when mono">Sunday</span><span class="what"><b>You preach</b><span class="lead"></span></span><span class="who">Livestream or upload to YouTube, like you already do</span></li>
+    <li class=""><span class="when mono">Sunday, after</span><span class="what"><b>We make the week</b><span class="lead"></span></span><span class="who">Usually a few hours after a livestream ends</span></li>
+    <li class=""><span class="when mono">Monday</span><span class="what"><b>Sermon recap</b><span class="lead"></span></span><span class="who">Facebook</span><div class="peek church" aria-hidden="true"><div class="pc"><div class="post p-recap" role="img" aria-label="Facebook sermon recap post"><div class="fbh"><span class="av"><span>CH</span></span><span><b>Cedar Hill Church</b><small>Monday · Sermon recap</small></span></div><div class="txt">This Sunday in James 2, Pastor Daniel asked what our faith is actually doing. Three things to carry into the week…</div><div class="img"><div class="eb">Sermon recap</div><h5>Faith That Works</h5><span class="badge" aria-hidden="true"><span>CH</span></span></div><div class="acts"><span>Like</span><span>Comment</span><span>Share</span></div></div></div></div></li>
+    <li class=""><span class="when mono">Tuesday</span><span class="what"><b>Quote + clip</b><span class="lead"></span></span><span class="who">Instagram & Facebook</span><div class="peek church" aria-hidden="true"><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday."><div class="qm">“</div><blockquote>Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></li>
+    <li class=""><span class="when mono">Wednesday</span><span class="what"><b>Main points + clip</b><span class="lead"></span></span><span class="who">Instagram & Facebook</span><div class="peek church" aria-hidden="true"><div class="pc"><div class="post p-outline" role="img" aria-label="Main points graphic for Faith That Works"><div class="eb">James 2:14–26</div><h4>Faith That Works</h4><ol><li><i>1</i><span><b>Faith shows itself</b><small>James 2:14–17</small></span></li><li><i>2</i><span><b>Faith serves others</b><small>James 2:18–24</small></span></li><li><i>3</i><span><b>Faith keeps going</b><small>James 2:25–26</small></span></li></ol><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></li>
+    <li class=""><span class="when mono">Thursday</span><span class="what"><b>Quote + clip</b><span class="lead"></span></span><span class="who">Instagram & Facebook</span><div class="peek church" aria-hidden="true"><div class="pc"><div class="post p-reel" role="img" aria-label="Vertical sermon clip with word-by-word captions"><div class="eb">James 2:14–26</div><h4>Faith That Works</h4><div class="by">Pastor Daniel Reyes</div><svg class="stage" viewBox="0 0 160 90" aria-hidden="true"><use href="#stage"/></svg><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></li>
+    <li class=""><span class="when mono">Friday</span><span class="what"><b>Quote</b><span class="lead"></span></span><span class="who">Instagram & Facebook</span><div class="peek church" aria-hidden="true"><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: You can&#x27;t love people you&#x27;re not willing to be interrupted by."><div class="qm">“</div><blockquote>You can&#x27;t love people you&#x27;re not willing to be interrupted by.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></li>
+    <li class=""><span class="when mono">Saturday</span><span class="what"><b>Sunday invite</b><span class="lead"></span></span><span class="who">Instagram & Facebook</span><div class="peek church" aria-hidden="true"><div class="pc"><div class="post p-invite" role="img" aria-label="Sunday invite graphic"><div class="eb">This Sunday</div><h4>Join us<br>at 10am</h4><p>Cedar Hill Church<br>Sundays at 10am</p><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></li>
+  </ol>
 </div></section>
+<section class="band band-ink" id="feeds" aria-labelledby="feeds-title"><div class="wrap">
+  <div class="gallery-head">
+    <div>
+      <div class="kicker mono">In their feeds</div>
+      <h2 id="feeds-title" class="h2">Your pastor's words, <span class="voice">designed for the scroll.</span></h2>
+      <p class="lede2">Quote graphics with your pastor's own words, the sermon's main points, short vertical clips with captions for Reels, and a Saturday invite to Sunday's service.</p>
+    </div>
+    <div class="looks" role="group" aria-label="Try the examples in different church colors">
+      <span class="mono" style="color:var(--muted-on-ink)">Try it in your colors</span>
+      <div class="row">
+        <button class="sw" data-look="navy" aria-pressed="true"><span class="dots"><i style="background:#14213D"></i><i style="background:#C98A1B"></i></span>Navy &amp; gold</button>
+        <button class="sw" data-look="forest" aria-pressed="false"><span class="dots"><i style="background:#1E3A2F"></i><i style="background:#C9663B"></i></span>Forest</button>
+        <button class="sw" data-look="clay" aria-pressed="false"><span class="dots"><i style="background:#5A2A22"></i><i style="background:#D9A441"></i></span>Clay</button>
+        <button class="sw" data-look="harbor" aria-pressed="false"><span class="dots"><i style="background:#12324A"></i><i style="background:#5FA8D3"></i></span>Harbor</button>
+      </div>
+      <div class="picks"><span class="pk-t">Or pick your church's colors</span>
+        <div class="pk-row">
+          <label class="pick" for="pick-main"><input type="color" id="pick-main" value="#14213D"><span>Main color</span></label>
+          <label class="pick" for="pick-accent"><input type="color" id="pick-accent" value="#C98A1B"><span>Accent color</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<section class="wash" id="week"><div class="wrap">
-  <div class="eyebrow">Every week</div>
-  <h2>A week of posts from one sermon</h2>
-  <p class="lede">Built from your sermon, in your church's colors, with your logo.</p>
-  <div class="examples">
-    <figure><img src="assets/ex-quote.jpg" alt="Quote graphic with the sermon passage, speaker name and church logo"><figcaption>Quote graphics with your pastor's own words</figcaption></figure>
-    <figure><img src="assets/ex-clip.jpg" alt="Vertical video clip layout with title, sermon video, word-by-word captions and logo"><figcaption>Short vertical clips with captions for Reels</figcaption></figure>
-    <figure><img src="assets/ex-outline.jpg" alt="Sermon outline graphic listing three main points"><figcaption>The sermon's main points</figcaption></figure>
-    <figure><img src="assets/ex-invite.jpg" alt="Saturday invite graphic with service time and address"><figcaption>A Saturday invite to Sunday's service</figcaption></figure>
+  <div class="stagecomp church">
+    <div>
+      <div class="phone"><span class="notch"></span><div class="screen ig">
+        <div class="ig-top">cedarhillchurch</div>
+        <div class="ig-prof"><span class="ig-av"><span>CH</span></span><span><b>Cedar Hill Church</b><small>Sundays at 10am<br>Sermons, every week</small></span></div>
+        <div class="ig-tabs"><b>POSTS</b><span>REELS</span><span>TAGGED</span></div>
+        <div class="ig-grid"><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday."><div class="qm">“</div><blockquote>Faith isn&#x27;t proven by what we say on Sunday. It&#x27;s shown in how we love on Monday.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div><div class="pc"><div class="post p-reel" role="img" aria-label="Clip thumbnail"><div class="eb">Clip</div><h4>Faith That Works</h4><svg class="stage" viewBox="0 0 160 90" aria-hidden="true" style="margin-top:4cqi"><use href="#stage"/></svg></div></div><div class="pc"><div class="post p-outline" role="img" aria-label="Main points graphic for Faith That Works"><div class="eb">James 2:14–26</div><h4>Faith That Works</h4><ol><li><i>1</i><span><b>Faith shows itself</b><small>James 2:14–17</small></span></li><li><i>2</i><span><b>Faith serves others</b><small>James 2:18–24</small></span></li><li><i>3</i><span><b>Faith keeps going</b><small>James 2:25–26</small></span></li></ol><span class="badge" aria-hidden="true"><span>CH</span></span></div></div><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: Grace saves us. Then grace puts us to work."><div class="qm">“</div><blockquote>Grace saves us. Then grace puts us to work.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div><div class="pc"><div class="post p-invite" role="img" aria-label="Sunday invite graphic"><div class="eb">This Sunday</div><h4>Join us<br>at 10am</h4><p>Cedar Hill Church<br>Sundays at 10am</p><span class="badge" aria-hidden="true"><span>CH</span></span></div></div><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: You can&#x27;t love people you&#x27;re not willing to be interrupted by."><div class="qm">“</div><blockquote>You can&#x27;t love people you&#x27;re not willing to be interrupted by.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">James 2:14–26 · Faith That Works</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div><div class="pc"><div class="post p-outline" role="img" aria-label="Main points graphic for Rooted"><div class="eb">Psalm 1:1–3</div><h4>Rooted</h4><ol><li><i>1</i><span><b>Planted</b><small>Psalm 1:3</small></span></li><li><i>2</i><span><b>Fed</b><small>Psalm 1:2</small></span></li><li><i>3</i><span><b>Fruitful</b><small>Psalm 1:3</small></span></li></ol><span class="badge" aria-hidden="true"><span>CH</span></span></div></div><div class="pc"><div class="post p-reel" role="img" aria-label="Clip thumbnail"><div class="eb">Clip</div><h4>Rooted</h4><svg class="stage" viewBox="0 0 160 90" aria-hidden="true" style="margin-top:4cqi"><use href="#stage"/></svg></div></div><div class="pc"><div class="post p-quote" role="img" aria-label="Quote graphic: Roots grow in the seasons nobody sees."><div class="qm">“</div><blockquote>Roots grow in the seasons nobody sees.</blockquote><div class="who">Pastor Daniel Reyes</div><div class="ref">Psalm 1:1–3 · Rooted</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div>
+      </div></div>
+      <span class="tag mono">Instagram grid</span>
+    </div>
+    <div>
+      <div class="phone reelphone"><span class="notch"></span><div class="screen"><div class="pc"><div class="post p-reel" role="img" aria-label="Vertical sermon clip with word-by-word captions"><div class="eb">James 2:14–26</div><h4>Faith That Works</h4><div class="by">Pastor Daniel Reyes</div><svg class="stage" viewBox="0 0 160 90" aria-hidden="true"><use href="#stage"/></svg><div class="cap" data-text="Grace saves us. Then grace puts us to work. That&#x27;s not extra credit. That&#x27;s the Christian life.">Grace saves us. Then</div><span class="badge" aria-hidden="true"><span>CH</span></span></div></div></div></div>
+      <span class="tag mono">Reels · word-by-word captions</span>
+    </div>
+    <div class="fbcol">
+      <div class="fbcard"><div class="pc"><div class="post p-recap" role="img" aria-label="Facebook sermon recap post"><div class="fbh"><span class="av"><span>CH</span></span><span><b>Cedar Hill Church</b><small>Monday · Sermon recap</small></span></div><div class="txt">This Sunday in James 2, Pastor Daniel asked what our faith is actually doing. Three things to carry into the week…</div><div class="img"><div class="eb">Sermon recap</div><h5>Faith That Works</h5><span class="badge" aria-hidden="true"><span>CH</span></span></div><div class="acts"><span>Like</span><span>Comment</span><span>Share</span></div></div></div></div>
+      <span class="tag mono">Facebook · sermon recap</span>
+    </div>
   </div>
-  <p class="note">Layout examples with sample text. Your posts use your pastor's actual words and your real church details.</p>
-  <div class="week" aria-label="A typical week">
-    <div class="day"><b>Mon</b>Sermon recap</div>
-    <div class="day"><b>Tue</b>Quote + clip</div>
-    <div class="day"><b>Wed</b>Main points + clip</div>
-    <div class="day"><b>Thu</b>Quote + clip</div>
-    <div class="day"><b>Fri</b>Quote</div>
-    <div class="day"><b>Sat</b>Sunday invite</div>
-  </div>
-  <p class="note">If your sermon goes up later in the week, the same posts are fit into the days that are left.</p>
+  <p class="gallery-note">Layout examples with an example church and sample text. Your posts use your pastor's actual words, your church's colors and logo, and your real church details. Up to 3 short captioned clips a week.</p>
 </div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow">Careful with your pastor's words</div>
-  <h2>Built to be trusted with your church's name</h2>
-  <div class="grid g2" style="margin-top:16px">
-    <ul class="checks">
-      <li><b>Real quotes only.</b> Every quote is checked word for word against the sermon. Anything that doesn't match is thrown out.</li>
-      <li><b>The right person gets credit.</b> Guest preacher this week? We go by your video title, description and the sermon itself. If it isn't clear, posts credit your church instead of guessing.</li>
-      <li><b>Nothing out of context.</b> Jokes, side comments and lines that only make sense with what comes next are left out.</li>
-    </ul>
-    <ul class="checks">
-      <li><b>Approve first if you want.</b> Get the week's posts by email and approve them, or let them go out on their own. Switch anytime.</li>
-      <li><b>No passwords.</b> You approve posting access on Facebook's own screen and can remove it with one click in your settings.</li>
-      <li><b>Adds to what you post.</b> Your own announcements and events stay yours. We add sermon content alongside them.</li>
-    </ul>
+<section class="band" id="care" aria-labelledby="care-title"><div class="wrap">
+  <div class="care">
+    <div>
+      <div class="kicker mono">Careful with your pastor's words</div>
+      <h2 id="care-title" class="h2">Built to be trusted <span class="voice">with your church's name.</span></h2>
+      <p class="lede2">Every line is checked against the sermon before it's ever designed. Here's what that looks like.</p>
+    </div>
+    <div class="verify" aria-label="Examples of how lines are checked">
+      <div class="row"><span class="ok">✓</span><div><q>Faith isn't proven by what we say on Sunday. It's shown in how we love on Monday.</q><span class="meta mono">Matches the sermon word for word · 00:18:09</span></div></div>
+      <div class="row gone"><span class="no">✕</span><div><q>Faith without works is just a nice idea.</q><span class="meta mono">Not in the sermon · thrown out</span></div></div>
+      <div class="row gone"><span class="no">✕</span><div><q>…and that's why I'm not allowed to cook at home.</q><span class="meta mono">A joke, out of context · left out</span></div></div>
+      <div class="row"><span class="ok">✓</span><div><span class="plain">Credit goes to whoever actually preached.</span><span class="meta mono">Guest this week? If it isn't clear, posts credit your church</span></div></div>
+    </div>
   </div>
+  <ul class="promises">
+    <li><b>Real quotes only.</b><span>Every quote is checked word for word against the sermon. Anything that doesn't match is thrown out.</span></li>
+    <li><b>The right person gets credit.</b><span>Guest preacher this week? We go by your video title, description and the sermon itself. If it isn't clear, posts credit your church instead of guessing.</span></li>
+    <li><b>Nothing out of context.</b><span>Jokes, side comments and lines that only make sense with what comes next are left out.</span></li>
+    <li><b>Approve first if you want.</b><span>Get the week's posts by email and approve them, or let them go out on their own. Switch anytime.</span></li>
+    <li><b>No passwords.</b><span>You approve posting access on Facebook's own screen and can remove it with one click in your settings.</span></li>
+    <li><b>Adds to what you post.</b><span>Your own announcements and events stay yours. We add sermon content alongside them.</span></li>
+  </ul>
 </div></section>
-
-<section class="wash"><div class="wrap">
-  <div class="eyebrow">How it compares</div>
-  <h2>Done for you, not another tool to learn</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th><span class="sr-only">Compare</span></th><th>Doing it yourself</th><th>Sermon clip apps</th><th>Pulpit to Post</th></tr></thead>
+<section class="band band-stone" aria-labelledby="cmp-title"><div class="wrap">
+  <div class="kicker mono">How it compares</div>
+  <h2 id="cmp-title" class="h2">Done for you, <span class="voice">not another tool to learn.</span></h2>
+  <div class="ledger"><table>
+    <thead><tr><th><span class="sr-only">Compare</span></th><th>Doing it yourself</th><th>Sermon clip apps</th><th class="us">Pulpit to Post</th></tr></thead>
     <tbody>
-      <tr><td>Who does the work</td><td>A staff member or volunteer, every week</td><td>Someone uploads, picks and publishes</td><td>Nobody. Post to YouTube and you're done</td></tr>
-      <tr><td>Graphics, clips, captions</td><td>Made by hand</td><td>Mostly clips</td><td>All of it, in your colors</td></tr>
-      <tr><td>Posting</td><td>By hand</td><td>Usually by hand</td><td>Scheduled across the week for you</td></tr>
-      <tr><td>Cost</td><td>Hours every week</td><td>Roughly $10–$130/month plus staff time</td><td>$79/month</td></tr>
+      <tr><th>Who does the work</th><td>A staff member or volunteer, every week</td><td>Someone uploads, picks and publishes</td><td class="us">Nobody. Post to YouTube and you're done</td></tr>
+      <tr><th>Graphics, clips, captions</th><td>Made by hand</td><td>Mostly clips</td><td class="us">All of it, in your colors</td></tr>
+      <tr><th>Posting</th><td>By hand</td><td>Usually by hand</td><td class="us">Scheduled across the week for you</td></tr>
+      <tr><th>Cost</th><td>Hours every week</td><td>Roughly $10–$130/month plus staff time</td><td class="us">$79/month</td></tr>
     </tbody>
   </table></div>
 </div></section>
-
-<section id="pricing"><div class="wrap">
-  <div class="eyebrow">Pricing</div>
-  <h2>One simple price</h2>
-  <div class="price">
-    <div class="amount">$79 <small>/ month</small></div>
-    <ul class="checks">
-      <li>Every sermon you post on YouTube, every week</li>
-      <li>Quote graphics, main points, recap, Saturday invite</li>
-      <li>Up to 3 short captioned video clips a week</li>
-      <li>Posted to your Instagram and Facebook, or sent to you to approve first</li>
-      <li>No setup fee, no contract, cancel anytime yourself</li>
-    </ul>
-    <div class="ctas" style="margin-top:0">
-      <a class="btn primary" data-stripe="monthly" href="setup.html">Subscribe, $79/month</a>
-      <a class="btn ghost" href="setup.html">Get a free sample first</a>
+<section class="band band-ink" id="pricing" aria-labelledby="price-title"><div class="wrap">
+  <div class="price-wrap">
+    <div>
+      <div class="kicker mono">Pricing</div>
+      <h2 id="price-title" class="h2">One simple price.</h2>
+      <div style="margin-top:28px" class="toggle" role="group" aria-label="Billing period">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-plan="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-plan="yearly" aria-pressed="false">Yearly</button>
+      </div>
+      <div class="amount" aria-live="polite"><span class="cur">$</span><span class="num" id="amt">79</span><span class="per" id="per">/ month</span></div>
+      <p class="saving mono" id="saving">Cancel anytime yourself</p>
     </div>
-    <div class="yearly">Or pay yearly: <b>$790/year</b> (2 months free, saves $158). <a data-stripe="yearly" href="setup.html">Subscribe yearly</a></div>
-    <p class="note">Secure checkout by Stripe. Already filled out the sample form? Use the same email at checkout. Haven't yet? After you subscribe, you'll be asked to fill it out.</p>
+    <div>
+      <ul class="incl">
+        <li>Every sermon you post on YouTube, every week</li>
+        <li>Quote graphics, main points, recap, Saturday invite</li>
+        <li>Up to 3 short captioned video clips a week</li>
+        <li>Posted to your Instagram and Facebook, or sent to you to approve first</li>
+        <li>No setup fee, no contract, cancel anytime yourself</li>
+      </ul>
+      <div class="price-ctas"><a class="btn btn-marker" id="sub-btn" data-stripe="monthly" href="setup.html">Subscribe, $79/month <span class="arr">→</span></a><a class="btn btn-line" href="setup.html">Get a free sample first</a></div>
+      <p class="price-fine">Secure checkout by Stripe. Already filled out the sample form? Use the same email at checkout. Haven't yet? After you subscribe, you'll be asked to fill it out.</p>
+    </div>
   </div>
-</div></section>
-
-<section class="wash"><div class="wrap narrow">
-  <div class="eyebrow">Questions</div>
-  <h2>Questions churches ask</h2>
-  <details><summary>Do we have to do anything each week?</summary><p>No. Keep livestreaming or uploading your sermon to YouTube. We check your channel through the day, especially Sunday afternoon and evening, and make the week's posts as soon as a new sermon appears. For livestreams that's usually within a few hours of the stream ending.</p></details>
-  <details><summary>We have more than one service a week. How does that work?</summary><p>If you preach the same sermon at more than one service, we make one week of posts from it, not two. If you post a different sermon midweek, like a Wednesday service, we add its best quote and a clip to the days left in that week, with no more than 2 posts on any day. Prefer posts from your main weekend sermon only? Choose that on the setup form.</p></details>
-  <details><summary>Can we post to just Instagram or just Facebook?</summary><p>Yes. Choose Instagram, Facebook, or both when you connect your accounts, and change it anytime.</p></details>
-  <details><summary>We livestream the whole service. Is that a problem?</summary><p>No. We find where the sermon starts and ends and skip the music, announcements and offering.</p></details>
-  <details><summary>What if we have a guest speaker?</summary><p>We credit whoever actually preached, based on your video title, description and the sermon itself. If it isn't clear, posts credit your church rather than guessing a name.</p></details>
-  <details><summary>Can we see posts before they go out?</summary><p>Yes. Choose "approve first" and you'll get each week's posts by email to approve. You can switch to automatic posting anytime.</p></details>
-  <details><summary>Do you need our Facebook or Instagram password?</summary><p>Never. You approve posting access on Facebook's own screen, the same way you'd sign in to any app with Facebook. You can remove that access anytime in your Facebook settings.</p></details>
-  <details><summary>Will this replace what we already post?</summary><p>No. Your events, announcements and photos stay yours. We add sermon posts alongside them.</p></details>
-  <details><summary>What if we don't post sermons on YouTube?</summary><p>Right now we work from YouTube. If your sermons are somewhere else, tell us on the form and we'll let you know.</p></details>
-  <details><summary>We subscribed without getting a sample. What now?</summary><p>Fill out the <a href="setup.html">setup form</a> using the same email you subscribed with. That's how we match your subscription to your church, and it's where you tell us about your sermons and preacher.</p></details>
-  <details><summary>How do we cancel?</summary><p>Cancel yourself anytime from Manage subscription. Enter the email you subscribed with and Stripe sends you a sign-in code. Posts continue until the end of the period you already paid for.</p></details>
-</div></section>
-
-<section><div class="wrap narrow">
-  <div class="eyebrow">Cancellation and refunds</div>
-  <h2>Fair and simple</h2>
-  <p>Subscriptions renew monthly or yearly, depending on the plan you choose. Cancel anytime yourself from Manage subscription. You keep your posts until the end of the month or year you already paid for, and you won't be charged again. Monthly subscribers can switch to yearly there too, and you can update your card and see invoices.</p>
-  <p>Refunds: if a week's posts aren't made because of a problem on our end, email us and we'll refund that week. Yearly plans: changed your mind? Email us within 30 days of paying for a full refund.</p>
-  <div class="ctas"><a class="btn primary" href="setup.html">Get a free sample from your last sermon</a></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <span>© 2026 Pulpit to Post · 3564 Avalon Park E Blvd, Ste 1-A1032, Orlando, FL 32828 · <a href="mailto:joelspulpittopost@gmail.com">joelspulpittopost@gmail.com</a></span>
-  <span><a data-stripe="portal" href="#">Manage subscription</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
+  <div class="fair">
+    <h3>Cancellation and refunds</h3>
+    <div class="cols">
+      <p>Subscriptions renew monthly or yearly, depending on the plan you choose. Cancel anytime yourself from <a data-stripe="portal" href="#">Manage subscription</a>. You keep your posts until the end of the month or year you already paid for, and you won't be charged again. Monthly subscribers can switch to yearly there too, and you can update your card and see invoices.</p>
+      <p>Refunds: if a week's posts aren't made because of a problem on our end, email us and we'll refund that week. Yearly plans: changed your mind? Email us within 30 days of paying for a full refund.</p>
+    </div>
+  </div>
+</div></section><section class="band" id="questions" aria-labelledby="faq-title"><div class="wrap faq"><div class="faq-left"><div class="kicker mono">Questions</div><h2 id="faq-title" class="h2">Questions <span class="voice">churches ask</span></h2><p class="lede2">Something else? Email <a href="mailto:joelspulpittopost@gmail.com" style="color:var(--gold-ink)">joelspulpittopost@gmail.com</a>.</p></div><div class="qa"><details><summary>Do we have to do anything each week?</summary><p>No. Keep livestreaming or uploading your sermon to YouTube. We check your channel through the day, especially Sunday afternoon and evening, and make the week&#x27;s posts as soon as a new sermon appears. For livestreams that&#x27;s usually within a few hours of the stream ending.</p></details><details><summary>We have more than one service a week. How does that work?</summary><p>If you preach the same sermon at more than one service, we make one week of posts from it, not two. If you post a different sermon midweek, like a Wednesday service, we add its best quote and a clip to the days left in that week, with no more than 2 posts on any day. Prefer posts from your main weekend sermon only? Choose that on the setup form.</p></details><details><summary>Can we post to just Instagram or just Facebook?</summary><p>Yes. Choose Instagram, Facebook, or both when you connect your accounts, and change it anytime.</p></details><details><summary>We livestream the whole service. Is that a problem?</summary><p>No. We find where the sermon starts and ends and skip the music, announcements and offering.</p></details><details><summary>What if we have a guest speaker?</summary><p>We credit whoever actually preached, based on your video title, description and the sermon itself. If it isn&#x27;t clear, posts credit your church rather than guessing a name.</p></details><details><summary>Can we see posts before they go out?</summary><p>Yes. Choose &quot;approve first&quot; and you&#x27;ll get each week&#x27;s posts by email to approve. You can switch to automatic posting anytime.</p></details><details><summary>Do you need our Facebook or Instagram password?</summary><p>Never. You approve posting access on Facebook&#x27;s own screen, the same way you&#x27;d sign in to any app with Facebook. You can remove that access anytime in your Facebook settings.</p></details><details><summary>Will this replace what we already post?</summary><p>No. Your events, announcements and photos stay yours. We add sermon posts alongside them.</p></details><details><summary>What if we don&#x27;t post sermons on YouTube?</summary><p>Right now we work from YouTube. If your sermons are somewhere else, tell us on the form and we&#x27;ll let you know.</p></details><details><summary>We subscribed without getting a sample. What now?</summary><p>Fill out the <a href="setup.html">setup form</a> using the same email you subscribed with. That's how we match your subscription to your church, and it's where you tell us about your sermons and preacher.</p></details><details><summary>How do we cancel?</summary><p>Cancel yourself anytime from Manage subscription. Enter the email you subscribed with and Stripe sends you a sign-in code. Posts continue until the end of the period you already paid for.</p></details></div></div></section>
+<section class="finale" aria-labelledby="fin-title"><div class="wrap">
+  <h2 id="fin-title"><span class="line" style="display:block">Your sermon,</span><span class="line2" style="display:block">shared all week.</span></h2>
+  <div class="ctas"><a class="btn btn-marker" href="setup.html">Get a free sample from your last sermon <span class="arr">→</span></a><a class="btn btn-line" href="#pricing">See pricing</a></div>
+  <span class="ghost" aria-hidden="true">Mon–Sat</span>
+</div></section></main><footer class="foot"><div class="wrap">
+  <div><a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#14213D"/><g fill="#C98A1B" transform="translate(14 14) scale(.72)"><path d="M50 10L63 25H55.5V46H44.5V25H37Z"/><path d="M12 52Q30 46 47 54V86Q30 78 12 84Z"/><path d="M88 52Q70 46 53 54V86Q70 78 88 84Z"/></g></svg><span>Pulpit <em>to</em> Post</span></a><address>3564 Avalon Park E Blvd, Ste 1-A1032, Orlando, FL 32828<br><a href="mailto:joelspulpittopost@gmail.com">joelspulpittopost@gmail.com</a></address><p style="margin-top:14px">© 2026 Pulpit to Post</p></div>
+  <nav aria-label="Footer"><a href="setup.html">Free sample</a><a data-stripe="portal" href="#">Manage subscription</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
 </div></footer>
+<script src="assets/rd.js"></script>
 </body>
 </html>
