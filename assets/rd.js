@@ -60,8 +60,7 @@
     }
     function navState() {
       if (navs.length < 2) return;
-      navs[0].disabled = cur <= 0;
-      navs[1].disabled = cur >= last;
+      navs[0].disabled = navs[1].disabled = false;
     }
     // Light day n: its post, and every transcript line up to it, as the loop builds them.
     function show(n, force) {
@@ -93,7 +92,7 @@
     navs.forEach(function (b) {
       b.addEventListener("click", function () {
         clearTimeout(t);
-        var n = Math.max(0, Math.min(last, cur + (+b.dataset.dir)));
+        var d = +b.dataset.dir, n = cur < 0 ? (d > 0 ? 0 : last) : (cur + d + order.length) % order.length;   // wraps Sat ↔ Mon
         show(n, true);
         touchedAt = 0;
         if (!reduce) t = setTimeout(n === last ? reset : function () { run(n + 1); }, 5000);
