@@ -202,8 +202,6 @@ section{position:relative}
 .prog .what .lead{flex:1;border-bottom:2px dotted rgba(14,23,48,.28);transform:translateY(-6px);min-width:20px}
 .prog .who{color:var(--muted);font-size:15px;text-align:right}
 .prog li.sun .what b{font-family:var(--voice);font-style:italic;font-weight:400;font-size:clamp(22px,2.2vw,28px)}
-.prog .peek{position:absolute;right:-12px;top:50%;width:132px;transform:translate(110%,-50%) rotate(3deg);opacity:0;pointer-events:none;transition:opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 18px 40px -16px rgba(14,23,48,.5);border-radius:3px;overflow:hidden;z-index:4}
-.prog li:hover .peek{opacity:1;transform:translate(100%,-50%) rotate(2deg)}
 
 /* gallery — in their feeds */
 .gallery-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end}
@@ -351,7 +349,6 @@ section{position:relative}
   .run{grid-template-columns:1fr 1fr}
   .run li{border-right:0;padding-left:0;border-bottom:1px solid var(--rule);padding-bottom:22px}
   .promises{grid-template-columns:1fr}
-  .prog .peek{display:none}
   .foot nav{justify-content:flex-start}
   .problem{gap:28px}
 }
