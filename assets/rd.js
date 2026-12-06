@@ -40,58 +40,71 @@
     document.querySelectorAll(".hl").forEach(function (h) { hls[h.dataset.step] = h; });
     var bar = document.getElementById("scrub-bar"), stamp = document.getElementById("scrub-t");
     var strip = document.getElementById("days"), touchedAt = 0;
-    // On phones the week is a swipeable strip: keep the highlighted day at the left edge.
-    function follow(k) {
-      if (!strip || strip.scrollWidth <= strip.clientWidth + 2) return;      // desktop: everything fits
-      if (Date.now() - touchedAt < 5000) return;                              // the visitor is swiping; don't fight them
+    var navs = document.querySelectorAll(".sn"), last = order.length - 1, cur = -1, t;
+    // When the week doesn't fit, it is a sliding strip: keep the highlighted day at the left edge.
+    function follow(k, force) {
+      if (!strip || strip.scrollWidth <= strip.clientWidth + 2) return;      // everything fits
+      if (!force && Date.now() - touchedAt < 5000) return;                    // the visitor is sliding it; don't fight them
       var pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
       var x = strip.scrollLeft + days[k].getBoundingClientRect().left - strip.getBoundingClientRect().left - pad;
       strip.scrollTo({ left: Math.max(0, x), behavior: reduce ? "auto" : "smooth" });
     }
-    if (strip) ["touchstart", "wheel", "pointerdown"].forEach(function (ev) {
-      strip.addEventListener(ev, function () { touchedAt = Date.now(); }, { passive: true });
-    });
-    // Arrow buttons beside the strip (desktop): move one post at a time and pause the auto-follow.
-    var navs = document.querySelectorAll(".sn");
-    function navState() {
-      if (!strip || !navs.length) return;
-      var max = strip.scrollWidth - strip.clientWidth - 2;
-      navs[0].disabled = strip.scrollLeft <= 2;
-      navs[1].disabled = strip.scrollLeft >= max;
+    // Only a sideways swipe counts as sliding the strip; scrolling the page up or down over it doesn't.
+    if (strip) {
+      strip.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) touchedAt = Date.now(); }, { passive: true });
+      var sx = 0, sy = 0;
+      strip.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      strip.addEventListener("touchmove", function (e) {
+        if (Math.abs(e.touches[0].clientX - sx) > Math.abs(e.touches[0].clientY - sy)) touchedAt = Date.now();
+      }, { passive: true });
     }
-    navs.forEach(function (b) {
-      b.addEventListener("click", function () {
-        touchedAt = Date.now();
-        var d = strip.querySelector(".day"), gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
-        strip.scrollBy({ left: (+b.dataset.dir) * (d.getBoundingClientRect().width + gap), behavior: reduce ? "auto" : "smooth" });
-      });
-    });
-    if (strip) { strip.addEventListener("scroll", navState, { passive: true }); window.addEventListener("resize", navState); navState(); }
-    var i = 0, timer;
-    function step() {
-      var k = order[i];
+    function navState() {
+      if (navs.length < 2) return;
+      navs[0].disabled = cur <= 0;
+      navs[1].disabled = cur >= last;
+    }
+    // Light day n: its post, and every transcript line up to it, as the loop builds them.
+    function show(n, force) {
+      cur = n;
+      var k = order[n];
       Object.keys(days).forEach(function (x) { days[x].classList.toggle("lit", x === k); });
-      follow(k);
-      document.querySelectorAll(".tline").forEach(function (t) { t.classList.remove("active"); });
-      if (hls[k]) { hls[k].classList.add("on"); hls[k].closest(".tline").classList.add("active"); }
+      order.forEach(function (x, j) { if (hls[x]) hls[x].classList.toggle("on", j <= n); });
+      follow(k, force);
+      document.querySelectorAll(".tline").forEach(function (l) { l.classList.remove("active"); });
+      if (hls[k]) hls[k].closest(".tline").classList.add("active");
       if (bar) bar.style.width = pct[k] + "%";
       if (stamp) stamp.textContent = k === "mon" ? "Full sermon" : k === "sat" ? "Your service times" : stamps[k];
-      i = (i + 1) % order.length;
-      if (i === 0) {
-        clearInterval(timer);
-        setTimeout(function () {
-          Object.keys(hls).forEach(function (x) { hls[x].classList.remove("on"); });
-          Object.keys(days).forEach(function (x) { days[x].classList.remove("lit"); });
-          if (bar) bar.style.width = "8%";
-          setTimeout(start, 900);
-        }, 2600);
-      }
+      navState();
     }
-    function start() { step(); timer = setInterval(step, 2100); }
+    function run(n) {
+      show(n);
+      t = setTimeout(n === last ? reset : function () { run(n + 1); }, n === last ? 2600 : 2100);
+    }
+    function reset() {
+      cur = -1;
+      Object.keys(hls).forEach(function (x) { hls[x].classList.remove("on"); });
+      Object.keys(days).forEach(function (x) { days[x].classList.remove("lit"); });
+      document.querySelectorAll(".tline").forEach(function (l) { l.classList.remove("active"); });
+      if (bar) bar.style.width = "8%";
+      navState();
+      t = setTimeout(function () { run(0); }, 900);
+    }
+    // Arrow buttons (desktop): step to the previous or next day, then carry on from there after 5 s.
+    navs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        clearTimeout(t);
+        var n = Math.max(0, Math.min(last, cur + (+b.dataset.dir)));
+        show(n, true);
+        touchedAt = 0;
+        if (!reduce) t = setTimeout(n === last ? reset : function () { run(n + 1); }, 5000);
+      });
+    });
     if (reduce) {
       Object.keys(hls).forEach(function (x) { hls[x].classList.add("on"); });
+      navState();
     } else {
-      setTimeout(start, 700);
+      navState();
+      t = setTimeout(function () { run(0); }, 700);
     }
   }
 
