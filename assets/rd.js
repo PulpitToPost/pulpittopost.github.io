@@ -51,6 +51,22 @@
     if (strip) ["touchstart", "wheel", "pointerdown"].forEach(function (ev) {
       strip.addEventListener(ev, function () { touchedAt = Date.now(); }, { passive: true });
     });
+    // Arrow buttons beside the strip (desktop): move one post at a time and pause the auto-follow.
+    var navs = document.querySelectorAll(".sn");
+    function navState() {
+      if (!strip || !navs.length) return;
+      var max = strip.scrollWidth - strip.clientWidth - 2;
+      navs[0].disabled = strip.scrollLeft <= 2;
+      navs[1].disabled = strip.scrollLeft >= max;
+    }
+    navs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        touchedAt = Date.now();
+        var d = strip.querySelector(".day"), gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+        strip.scrollBy({ left: (+b.dataset.dir) * (d.getBoundingClientRect().width + gap), behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+    if (strip) { strip.addEventListener("scroll", navState, { passive: true }); window.addEventListener("resize", navState); navState(); }
     var i = 0, timer;
     function step() {
       var k = order[i];

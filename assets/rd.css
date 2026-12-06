@@ -473,3 +473,23 @@ main{overflow-x:clip}
 @media (max-width:1080px){ .days{scroll-padding-left:var(--gutter);scroll-padding-right:var(--gutter-r)} }
 @media (max-width:560px){ .hero h1{font-size:clamp(46px,13vw,60px)} }
 @media (max-width:1080px){ .days::after{content:"";flex:0 0 calc(100% - min(42vw,210px))} }
+
+/* desktop: the week is a strip of bigger posts that follows the highlighted day, like on phones */
+.strip-nav{display:none}
+.rail-r{display:flex;align-items:center;gap:16px}
+.sn{appearance:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-on-ink);background:transparent;color:var(--limestone);font:500 15px/1 var(--mono);cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.sn:hover{border-color:var(--limestone);background:rgba(255,255,255,.06)}
+.sn:disabled{opacity:.35;cursor:default}
+.sn:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
+@media (min-width:1081px){
+  .machine{--tile:clamp(250px,21vw,300px);grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+  .strip-nav{display:inline-flex;gap:8px}
+  .rail-head{align-items:center}
+  .days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:12px 6px 22px;margin:0 -6px;scroll-padding-left:6px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),transparent)}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:0 0 var(--tile);scroll-snap-align:start;margin-top:0!important}
+  .days::after{content:"";flex:0 0 calc(100% - var(--tile) - 34px)}
+  .day .dl b{font-size:15px}
+  .day .src{font-size:12px}
+}
