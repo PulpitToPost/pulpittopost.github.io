@@ -490,3 +490,108 @@ main{overflow-x:clip}
   .day .dl b{font-size:15px}
   .day .src{font-size:12px}
 }
+
+/* ── Free sample: step-by-step form (only once the script runs; without it, the plain form shows) ── */
+.wz-head,.wz-nav,.wz-more,.wz-live,.wz-tick,.wz-sum,.wz-edit,.wz-sugg{display:none}
+.wz-sent,.wz-finish{display:none}
+.wz-on .wz{background:var(--sheet);box-shadow:0 0 0 1px var(--rule),0 24px 60px -36px rgba(14,23,48,.35);padding:28px 32px 30px;border-radius:3px}
+.wz-on .wz-head{display:block;margin-bottom:26px}
+.wz-bar{display:flex;gap:6px}
+.wz-bar i{flex:1;height:6px;border-radius:3px;background:var(--stone);transition:background-color .3s ease}
+.wz-bar i.now{background:var(--marker)}
+.wz-bar i.full{background:var(--ink)}
+.wz-count{margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.wz-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wz-on .wz-step{display:none}
+.wz-on .wz-step.on{display:block;animation:wz-in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes wz-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wz-on .wz-step.on{animation:none}}
+.sform .wz-q{display:block;font:700 clamp(24px,2.4vw,30px)/1.15 var(--post);color:var(--ink);margin:0 0 18px;padding:0;letter-spacing:-.01em}
+.wz-on .sform .wz-q::before{content:none}
+.wz-on .wz input[type=text],.wz-on .wz input[type=email]{font-size:20px;padding:14px 4px}
+.wz-fs{border:0;margin:0;padding:0}
+.wz-card{display:flex!important;gap:14px;align-items:flex-start;margin:0 0 12px!important;padding:18px 18px!important;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);border-radius:3px;cursor:pointer;transition:box-shadow .15s ease,background-color .15s ease}
+.wz-card:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.wz-card input{accent-color:var(--ink);width:20px;height:20px;margin:2px 0 0;flex:none}
+.wz-card b{display:block;font:600 18px/1.25 var(--post);color:var(--ink)}
+.wz-card small{display:block;margin-top:4px;font-size:15px;line-height:1.4}
+.wz-card:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink);background:#FFF9E6}
+.wz-card:has(input:focus-visible){outline:2px solid var(--marker);outline-offset:2px}
+.wz-err{color:#9B2C1A;font-size:15px;margin-top:10px;font-weight:500}
+.wz-err::before{content:"! ";font-weight:700}
+.wz-on .wz-sugg:not([hidden]){display:block;font-size:15px;margin-top:10px;color:var(--text)}
+.wz-fix{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;cursor:pointer}
+.wz-on .wz-foot{margin-top:28px}
+.wz-on .wz-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wz-back{appearance:none;border:0;background:none;padding:10px 0;font:500 15px/1 var(--post);color:var(--muted);cursor:pointer}
+.wz-back:hover{color:var(--ink)}
+.wz-back[hidden]{display:block!important;visibility:hidden}
+.wz-next{min-width:150px}
+.wz-next[hidden]{display:none}
+/* What shows at each stage */
+.wz-on .wz .wz-terms,.wz-on .wz .btn-send{display:none}
+.wz-on .wz.at-finish .wz-terms,.wz-on .wz.at-opt .wz-terms{display:block;margin:0 0 14px}
+.wz-on .wz.at-finish .btn-send,.wz-on .wz.at-opt .btn-send{display:flex}
+.wz-on .wz.at-finish .wz-more{display:flex;width:100%;margin-top:12px;padding:16px;font-size:15px}
+.wz-on .wz.at-finish .wz-nav{margin-bottom:10px}
+.wz-on .wz.at-opt .wz-nav{margin-bottom:16px}
+.wz-on .wz.is-sent .wz-foot{display:none}
+.wz-more small{font-weight:400;opacity:.75}
+/* Finish screen */
+.wz-on .wz-tick{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--marker);font:700 20px/1 var(--post);margin-bottom:16px}
+.wz-on .wz-tick.big{width:56px;height:56px;font-size:26px}
+.wz-on .wz-sum{display:block;margin:0 0 6px;border-top:1px solid var(--rule)}
+.wz-sum div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.wz-sum dt{font:500 12px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--gold-ink)}
+.wz-sum dd{margin:0;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.wz-on .wz-edit{display:inline;appearance:none;border:0;background:none;padding:6px 0;font:500 14.5px/1.4 var(--post);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wz-on .wz-edit:hover{color:var(--ink)}
+/* Optional screens */
+.wz-on .wz-opt .group{margin:0}
+.wz-on .wz-opt .group > label:first-of-type{margin-top:0}
+/* Sent */
+.wz-on .wz-sent.on{display:block}
+.wz-sent-p{font-size:18px;line-height:1.5;color:var(--text);margin:0 0 14px}
+@media (max-width:600px){
+  .wz-on .wz{padding:22px 18px 24px;margin:0 -6px}
+  .wz-sum div{grid-template-columns:1fr;gap:2px}
+  .wz-next{min-width:0;flex:1;max-width:220px}
+}
+.wz [tabindex="-1"]:focus{outline:none}
+
+/* ── Buttons v2: a raised, pressable marker button + a frosted secondary ── */
+.btn{border-radius:10px;padding:14px 16px 14px 22px;gap:14px;font:650 16px/1.2 var(--post);letter-spacing:-.005em;text-align:left;position:relative;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background-color .18s ease}
+.btn:focus-visible{outline:2px solid var(--marker);outline-offset:3px}
+.btn .arr{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font:600 15px/1 var(--mono);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-marker{background:linear-gradient(180deg,#FFD966 0%,#F3C64A 100%);color:var(--ink);box-shadow:0 4px 0 #A87210,0 12px 26px -12px rgba(243,198,74,.7)}
+.btn-marker .arr{background:var(--ink);color:var(--marker)}
+.btn-marker:hover{background:linear-gradient(180deg,#FFE07A 0%,#F7CD58 100%);transform:translateY(-2px);box-shadow:0 6px 0 #A87210,0 18px 32px -14px rgba(243,198,74,.75)}
+.btn-marker:active{transform:translateY(3px);box-shadow:0 1px 0 #A87210,0 4px 10px -6px rgba(243,198,74,.5)}
+.btn-line{background:color-mix(in srgb,currentColor 7%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 30%,transparent)}
+.btn-line .arr{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 35%,transparent)}
+.btn-line:hover{transform:translateY(-2px);background:color-mix(in srgb,currentColor 11%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-line:active{transform:translateY(1px)}
+.btn-line[href="#week"]:hover .arr{transform:translateY(3px)}
+.btn-line[href="#pricing"]:hover .arr{transform:translateY(-3px)}
+.btn-ink{box-shadow:0 4px 0 #04081A}
+.btn-ink .arr{background:rgba(255,255,255,.1);color:var(--marker)}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 6px 0 #04081A}
+.btn-ink:active{transform:translateY(3px);box-shadow:0 1px 0 #04081A}
+.btn-sm{padding:10px 16px;font-size:14.5px;border-radius:8px;box-shadow:0 3px 0 #A87210}
+.btn-sm:hover{box-shadow:0 4px 0 #A87210}
+.btn-sm:active{box-shadow:0 1px 0 #A87210}
+.btn-send{justify-content:center;padding:18px 20px;border-radius:10px}
+.hero-side .ctas,.price-ctas,.finale .ctas{gap:16px 14px}
+@media (max-width:600px){
+  .hero-side .ctas .btn,.price-ctas .btn,.finale .ctas .btn{width:100%;justify-content:space-between;padding:15px 14px 15px 20px}
+}
+@media (prefers-reduced-motion:reduce){.btn,.btn .arr{transition:none}.btn:hover,.btn:active,.btn:hover .arr{transform:none!important}}
+
+/* ── Closing "Mon–Sat": on phones it sits under the buttons, full width, instead of behind them ── */
+@media (max-width:700px){
+  .finale{padding-bottom:0}
+  .finale .ghost{position:relative;display:block;right:auto;bottom:auto;margin:64px 0 -.13em -.04em;font-size:29vw;line-height:.8;white-space:nowrap;
+    -webkit-text-stroke:1.2px rgba(243,198,74,.28)}
+}

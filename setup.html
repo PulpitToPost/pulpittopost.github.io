@@ -35,44 +35,81 @@
   </div></div>
   <div class="setup-main"><div class="setup-main-in">
     <p class="note-sub">Already subscribed? Fill this out with the email you subscribed with to set up your weekly posts. You can fill it out again anytime with that same email to change your settings.</p>
-    <form id="setup" action="https://api.web3forms.com/submit" method="POST" class="sform">
+    <form id="setup" action="https://api.web3forms.com/submit" method="POST" class="sform wz">
     <input type="hidden" name="access_key" id="access_key" value="">
     <input type="hidden" name="subject" value="New Pulpit to Post signup">
     <input type="hidden" name="from_name" value="Pulpit to Post website">
     <input type="hidden" name="ptp_data" id="ptp_data" value="">
     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-    <fieldset class="req"><legend class="mono">Five quick questions</legend>
-      <label for="church">Church name</label>
-      <input type="text" id="church" name="church_name" required>
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="your_name" required>
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
-      <p class="hint">We'll send your free sample here. <b>If you subscribe, use this same email at checkout</b> so we can match your account.</p>
-      <label for="yt">Your church's YouTube channel</label>
-      <input type="url" id="yt" name="youtube_channel" placeholder="https://www.youtube.com/@yourchurch" required>
-      <p class="hint">A link to the channel or to any of your sermon videos works.</p>
-      <label>If you subscribe, how should posts go out?</label>
-      <label class="radio"><input type="radio" name="approval" value="Approve first" required> Email me each week's posts to approve first</label>
-      <label class="radio"><input type="radio" name="approval" value="Post automatically"> Post them automatically</label>
+    <div class="wz-head" aria-hidden="true">
+      <div class="wz-bar"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wz-count mono" id="wz-count">Question 1 of 5</div>
+    </div>
+    <p class="wz-live" id="wz-live" aria-live="polite"></p>
+
+    <div class="wz-step" data-req="church">
+      <label for="church" class="wz-q">What's your church called?</label>
+      <input type="text" id="church" name="church_name" autocomplete="organization" required>
+      <p class="wz-err" hidden>Please enter your church's name.</p>
+    </div>
+
+    <div class="wz-step" data-req="yt">
+      <label for="yt" class="wz-q">Your church's YouTube channel</label>
+      <input type="text" inputmode="url" id="yt" name="youtube_channel" placeholder="youtube.com/@yourchurch" autocomplete="url" autocapitalize="off" spellcheck="false" required>
+      <p class="hint">A link to your channel or to any sermon video works. This is where we find your latest sermon.</p>
+      <p class="wz-err" hidden>That doesn't look like a YouTube link. Try something like youtube.com/@yourchurch.</p>
+    </div>
+
+    <div class="wz-step" data-req="approval">
+      <fieldset class="wz-fs">
+        <legend class="wz-q">If you subscribe, how should posts go out?</legend>
+        <label class="wz-card"><input type="radio" name="approval" value="Post automatically" required><span><b>Post them automatically</b><small>Each week's posts go out on their own. Nothing for you to do.</small></span></label>
+        <label class="wz-card"><input type="radio" name="approval" value="Approve first"><span><b>Email me to approve first</b><small>You get the week's posts by email and tap Approve before anything goes out.</small></span></label>
+      </fieldset>
       <p class="hint">Your free sample is never posted either way. You can change this anytime.</p>
-    </fieldset>
+      <p class="wz-err" hidden>Please pick one. You can change it later.</p>
+    </div>
 
-    <details class="more">
-      <summary>Optional: more details <small>(helps us get it exactly right)</small></summary>
-      <p class="hint" style="margin-top:12px">Skip any of these. We'll fill in your pastor, service times and address from your sermon videos and website, and you can change anything later.</p>
+    <div class="wz-step" data-req="name">
+      <label for="name" class="wz-q">Your name</label>
+      <input type="text" id="name" name="your_name" autocomplete="name" required>
+      <p class="wz-err" hidden>Please enter your name.</p>
+    </div>
 
-      <fieldset class="group"><legend>About you</legend>
+    <div class="wz-step" data-req="email">
+      <label for="email" class="wz-q">Where should we send your sample?</label>
+      <input type="email" id="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourchurch.org" required>
+      <p class="hint">If you subscribe, <b>use this same email at checkout</b> so we can match your account.</p>
+      <p class="wz-sugg" hidden>Did you mean <button type="button" class="wz-fix"></button>?</p>
+      <p class="wz-err" hidden>Please check your email address.</p>
+    </div>
+
+    <div class="wz-step wz-finish" data-finish>
+      <div class="wz-tick" aria-hidden="true">✓</div>
+      <h2 class="wz-q" tabindex="-1">That's everything we need.</h2>
+      <dl class="wz-sum">
+        <div><dt>Church</dt><dd data-show="church"></dd></div>
+        <div><dt>YouTube</dt><dd data-show="yt"></dd></div>
+        <div><dt>Posts</dt><dd data-show="approval"></dd></div>
+        <div><dt>Sample goes to</dt><dd data-show="email"></dd></div>
+      </dl>
+      <button type="button" class="wz-edit" data-goto="0">Change an answer</button>
+    </div>
+
+    <div class="wz-step wz-opt" data-opt="1">
+      <fieldset class="group"><legend class="wz-q">About you</legend>
         <label for="role">Your role</label>
         <select id="role" name="role"><option>Pastor</option><option>Church staff</option><option>Volunteer</option><option>Other</option></select>
         <label for="phone">Phone</label>
-        <input type="tel" id="phone" name="phone">
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
         <label for="site">Church website</label>
-        <input type="url" id="site" name="church_website" placeholder="https://">
+        <input type="text" inputmode="url" id="site" name="church_website" placeholder="yourchurch.org" autocapitalize="off" spellcheck="false">
       </fieldset>
+    </div>
 
-      <fieldset class="group"><legend>Your sermons</legend>
+    <div class="wz-step wz-opt" data-opt="2">
+      <fieldset class="group"><legend class="wz-q">Your sermons</legend>
         <label>How do your sermons go on YouTube?</label>
         <label class="radio"><input type="radio" name="how_posted" value="Livestream of the service"> We livestream the service</label>
         <label class="radio"><input type="radio" name="how_posted" value="Sermon-only video upload"> We upload the sermon as its own video</label>
@@ -90,10 +127,12 @@
         <input type="text" id="others" name="other_preachers">
         <p class="hint">On weeks with a guest, we credit whoever actually preached. If it isn't clear, posts credit your church.</p>
       </fieldset>
+    </div>
 
-      <fieldset class="group"><legend>Your look and details</legend>
+    <div class="wz-step wz-opt" data-opt="3">
+      <fieldset class="group"><legend class="wz-q">Your look and details</legend>
         <label for="logo">Link to your logo</label>
-        <input type="url" id="logo" name="logo_link" placeholder="https://">
+        <input type="text" inputmode="url" id="logo" name="logo_link" placeholder="https://" autocapitalize="off" spellcheck="false">
         <p class="hint">Leave blank and we'll use your YouTube channel's profile picture.</p>
         <label for="colors">Your church colors</label>
         <input type="text" id="colors" name="colors" placeholder="e.g. navy and gold">
@@ -101,10 +140,12 @@
         <label for="times">Service times</label>
         <input type="text" id="times" name="service_times" placeholder="e.g. Sundays at 10am">
         <label for="addr">Church address</label>
-        <input type="text" id="addr" name="address">
+        <input type="text" id="addr" name="address" autocomplete="street-address">
       </fieldset>
+    </div>
 
-      <fieldset class="group"><legend>Posting (after you subscribe)</legend>
+    <div class="wz-step wz-opt" data-opt="4">
+      <fieldset class="group"><legend class="wz-q">Posting, after you subscribe</legend>
         <label>Where do you want posts to go?</label>
         <label class="radio"><input type="checkbox" name="platform_instagram" value="Yes" checked> Instagram</label>
         <label class="radio"><input type="checkbox" name="platform_facebook" value="Yes" checked> Facebook</label>
@@ -114,58 +155,222 @@
         <label for="more">Anything else we should know?</label>
         <textarea id="more" name="anything_else"></textarea>
       </fieldset>
-    </details>
+    </div>
+
+    <div class="wz-step wz-sent" data-sent hidden>
+      <div class="wz-tick big" aria-hidden="true">✓</div>
+      <h2 class="wz-q" tabindex="-1">Your free sample is on its way.</h2>
+      <p class="wz-sent-p">We'll email it to <b data-show="email"></b>, usually within a few hours. It comes from Pulpit to Post, so if you don't see it, check your spam or Promotions folder.</p>
+      <p class="hint">Already subscribed? Your settings are updated too.</p>
+      <p class="hint"><button type="button" class="wz-edit" data-restart>Wrong email? Fill it out again</button></p>
+    </div>
 
     <div id="notice" class="alert" hidden></div>
     <div id="err" class="alert" hidden></div>
-    <p class="hint" style="margin-bottom:12px">By sending this, you confirm you're authorized to request this for your church, and you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. We'll email you your sample and, if you subscribe, your weekly posts. No marketing lists, and you can reply "stop" anytime.</p>
-    <button class="btn btn-marker btn-send" type="submit" id="send">Send me my free sample</button>
+
+    <div class="wz-foot">
+      <p class="hint wz-terms">By sending this, you confirm you're authorized to request this for your church, and you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. We'll email you your sample and, if you subscribe, your weekly posts. No marketing lists, and you can reply "stop" anytime.</p>
+      <div class="wz-nav">
+        <button type="button" class="wz-back">← Back</button>
+        <button type="button" class="btn btn-ink wz-next">Next <span class="arr">→</span></button>
+      </div>
+      <button class="btn btn-marker btn-send" type="submit" id="send">Get my free sample</button>
+      <button type="button" class="btn btn-line wz-more">Add optional details <small>(about 2 minutes)</small></button>
+    </div>
   </form>
   </div></div>
 </section>
 <script>
-// Web3Forms access key (safe to be public). Paste it here once the form is set up.
+// Web3Forms access key (safe to be public).
 var WEB3FORMS_KEY = "6563e71a-27cf-41e9-9d63-e68df2bc3af5";
-// Owner-only outreach mode (setup.html?outreach=1): the sample is emailed to Pulpit to Post
-// for review instead of to the email typed below.
-if (/[?&]outreach=1\b/.test(location.search)) {
-  var f = document.getElementById("setup"), h = document.createElement("input");
-  h.type = "hidden"; h.name = "outreach"; h.value = "1"; f.appendChild(h);
-  var n = document.getElementById("notice");
-  n.hidden = false;
-  n.textContent = "Outreach mode: the sample goes to joelspulpittopost@gmail.com for review. Nothing is sent to the email below. Put the church's real contact email, since it's used if they subscribe.";
-  f.insertBefore(n, f.firstChild);
-}
-document.getElementById("access_key").value = WEB3FORMS_KEY;
-document.getElementById("setup").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var note = document.getElementById("err"), btn = document.getElementById("send");
-  if (!WEB3FORMS_KEY) {
-    note.hidden = false;
-    note.textContent = "Our form isn't connected yet. Please email joelspulpittopost@gmail.com and we'll set you up.";
-    return;
+(function () {
+  var form = document.getElementById("setup");
+  var PREVIEW = !!(window.PTP && PTP.PREVIEW);
+  var KEY = "ptp-setup-v1";
+  var steps = [].slice.call(form.querySelectorAll(".wz-step"));
+  var req = steps.filter(function (s) { return s.hasAttribute("data-req"); });
+  var opt = steps.filter(function (s) { return s.hasAttribute("data-opt"); });
+  var finish = form.querySelector("[data-finish]"), sent = form.querySelector("[data-sent]");
+  var order = req.concat([finish], opt);
+  var segs = form.querySelectorAll(".wz-bar i"), count = document.getElementById("wz-count"), live = document.getElementById("wz-live");
+  var back = form.querySelector(".wz-back"), next = form.querySelector(".wz-next"), send = document.getElementById("send"), more = form.querySelector(".wz-more");
+  var err = document.getElementById("err");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cur = 0, done = 0;
+  document.documentElement.classList.add("wz-on"); form.noValidate = true;
+  document.getElementById("access_key").value = WEB3FORMS_KEY;
+
+  // Owner-only outreach mode (setup.html?outreach=1): the sample is emailed to Pulpit to Post for review.
+  if (/[?&]outreach=1\b/.test(location.search)) {
+    var h = document.createElement("input"); h.type = "hidden"; h.name = "outreach"; h.value = "1"; form.appendChild(h);
+    var n = document.getElementById("notice"); n.hidden = false;
+    n.textContent = "Outreach mode: the sample goes to joelspulpittopost@gmail.com for review. Nothing is sent to the email you enter. Put the church's real contact email, since it's used if they subscribe.";
+    form.insertBefore(n, form.querySelector(".wz-head"));
   }
-  // Machine-readable copy of the answers, so the automation can set the church up by itself.
-  var data = {};
-  new FormData(this).forEach(function (v, k) {
-    if (["access_key", "botcheck", "ptp_data", "subject", "from_name"].indexOf(k) === -1) data[k] = v;
+
+  function val(name) { var el = form.elements[name]; return el ? (el.value || "").trim() : ""; }
+  function ytFix(v) {
+    v = v.trim(); if (!v) return v;
+    if (/^@[\w.\-]+$/.test(v)) return "https://www.youtube.com/" + v;
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    return v;
+  }
+  function ytOk(v) { return /^https?:\/\/((www|m)\.)?(youtube\.com\/.+|youtu\.be\/.+)/i.test(ytFix(v)); }
+  var typos = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmaill.com": "gmail.com",
+    "yaho.com": "yahoo.com", "yahoo.co": "yahoo.com", "yahooo.com": "yahoo.com", "hotmal.com": "hotmail.com", "hotmail.co": "hotmail.com", "hotmial.com": "hotmail.com",
+    "outlok.com": "outlook.com", "outlook.co": "outlook.com", "iclod.com": "icloud.com", "icloud.co": "icloud.com", "aol.co": "aol.com" };
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  function check(step) {
+    var k = step.getAttribute("data-req"), ok = true;
+    if (k === "church") ok = !!val("church_name");
+    else if (k === "name") ok = !!val("your_name");
+    else if (k === "yt") ok = ytOk(val("youtube_channel"));
+    else if (k === "email") ok = emailOk(val("email"));
+    else if (k === "approval") ok = !!form.querySelector("input[name=approval]:checked");
+    var e = step.querySelector(".wz-err"); if (e) e.hidden = ok;
+    var inp = step.querySelector("input:not([type=radio])"); if (inp) inp.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
+
+  function emailSuggest() {
+    var box = form.querySelector(".wz-sugg"), v = val("email"), at = v.lastIndexOf("@");
+    var dom = at > 0 ? v.slice(at + 1).toLowerCase() : "", fix = typos[dom];
+    box.hidden = !fix;
+    if (fix) box.querySelector(".wz-fix").textContent = v.slice(0, at + 1) + fix;
+  }
+
+  function fillSummary() {
+    var a = form.querySelector("input[name=approval]:checked");
+    var map = { church: val("church_name"), yt: ytFix(val("youtube_channel")).replace(/^https?:\/\/(www\.)?/i, ""), approval: a ? a.value : "", email: val("email") };
+    form.querySelectorAll("[data-show]").forEach(function (el) { el.textContent = map[el.getAttribute("data-show")] || ""; });
+  }
+
+  function save() {
+    try {
+      var d = {}; new FormData(form).forEach(function (v, k) { if (["access_key", "botcheck", "ptp_data", "subject", "from_name", "outreach"].indexOf(k) === -1) d[k] = v; });
+      d._step = cur; localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+  function restore() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (!d) return;
+      Object.keys(d).forEach(function (k) {
+        if (k === "_step") return;
+        var els = form.querySelectorAll('[name="' + k + '"]');
+        els.forEach(function (el) {
+          if (el.type === "radio") el.checked = el.value === d[k];
+          else if (el.type === "checkbox") el.checked = true;
+          else el.value = d[k];
+        });
+      });
+      // a checkbox missing from the saved answers was unchecked
+      ["platform_instagram", "platform_facebook"].forEach(function (k) { if (!(k in d) && form.elements[k]) form.elements[k].checked = false; });
+      var i = 0; while (i < req.length && check(req[i])) i++;
+      req.forEach(function (s) { var e = s.querySelector(".wz-err"); if (e) e.hidden = true; });
+      return Math.min(d._step || 0, i);
+    } catch (e) { return 0; }
+  }
+
+  function show(i, focus) {
+    cur = i;
+    var step = order[i], isReq = i < req.length, isFin = step === finish, optIdx = opt.indexOf(step);
+    steps.forEach(function (s) { s.classList.toggle("on", s === step); });
+    if (isReq) done = Math.max(done, i);
+    segs.forEach(function (sg, j) { sg.className = j < i || (!isReq) ? "full" : j === i ? "now" : ""; });
+    var label = isReq ? "Question " + (i + 1) + " of " + req.length : isFin ? "All 5 answered" : "Optional details · " + (optIdx + 1) + " of " + opt.length;
+    count.textContent = label; live.textContent = label;
+    back.hidden = i === 0;
+    next.hidden = isFin || optIdx === opt.length - 1;
+    form.classList.toggle("at-finish", isFin);
+    form.classList.toggle("at-opt", optIdx >= 0);
+    form.classList.toggle("at-req", isReq);
+    send.textContent = optIdx >= 0 ? "Send my free sample" : "Get my free sample";
+    if (isFin) fillSummary();
+    if (focus !== false) {
+      var t = step.querySelector("input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select, textarea");
+      if (isReq && step.getAttribute("data-req") === "approval") { t = step.querySelector("legend"); t.setAttribute("tabindex", "-1"); }
+      if (isFin) t = step.querySelector("h2");
+      if (optIdx >= 0) { t = step.querySelector("legend"); t.setAttribute("tabindex", "-1"); }
+      if (t) setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }, reduce ? 0 : 60);
+      var box = form.getBoundingClientRect(); if (box.top < 90) window.scrollBy({ top: box.top - 110, behavior: reduce ? "auto" : "smooth" });
+    }
+    save();
+  }
+
+  function goNext() {
+    var step = order[cur];
+    if (step.hasAttribute("data-req") && !check(step)) {
+      var bad = step.querySelector("input"); if (bad) bad.focus(); return;
+    }
+    if (step.getAttribute("data-req") === "yt") form.elements.youtube_channel.value = ytFix(val("youtube_channel"));
+    if (cur < order.length - 1) show(cur + 1);
+  }
+
+  next.addEventListener("click", goNext);
+  back.addEventListener("click", function () { if (cur > 0) show(cur - 1); });
+  more.addEventListener("click", function () { show(req.length + 1); });
+  form.querySelectorAll("[data-goto]").forEach(function (b) { b.addEventListener("click", function () { show(+b.getAttribute("data-goto")); }); });
+  form.querySelector(".wz-fix").addEventListener("click", function () { form.elements.email.value = this.textContent; emailSuggest(); check(order[cur]); save(); form.elements.email.focus(); });
+  form.elements.email.addEventListener("input", emailSuggest);
+  form.addEventListener("input", function (e) {
+    var s = e.target.closest(".wz-step"); if (s && s.hasAttribute("data-req")) { var er = s.querySelector(".wz-err"); if (er && !er.hidden) check(s); }
+    save();
   });
-  data.submitted_at = new Date().toISOString();
-  document.getElementById("ptp_data").value =
-    "PTP1:" + btoa(unescape(encodeURIComponent(JSON.stringify(data)))) + ":END";
-  btn.disabled = true; btn.textContent = "Sending...";
-  fetch(this.action, { method: "POST", body: new FormData(this), headers: { Accept: "application/json" } })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (d.success) { window.location.href = "thanks.html"; }
-      else { throw new Error(d.message || "Something went wrong"); }
-    })
-    .catch(function (err) {
-      note.hidden = false;
-      note.textContent = "That didn't go through (" + err.message + "). Please try again, or email joelspulpittopost@gmail.com.";
-      btn.disabled = false; btn.textContent = "Send me my free sample";
+  // Picking a posting choice moves on by itself.
+  form.querySelectorAll("input[name=approval]").forEach(function (r) {
+    r.addEventListener("change", function () { check(order[cur]); setTimeout(function () { if (order[cur].getAttribute("data-req") === "approval") goNext(); }, reduce ? 0 : 260); });
+  });
+  // Enter moves to the next question instead of sending the form early.
+  form.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || e.target.tagName === "BUTTON") return;
+    e.preventDefault();
+    if (order[cur] === finish) form.requestSubmit ? form.requestSubmit() : send.click();
+    else if (!next.hidden) goNext();
+  });
+
+  form.querySelector("[data-restart]").addEventListener("click", function () {
+    sent.hidden = true; form.classList.remove("is-sent"); show(req.length - 1);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    for (var i = 0; i < req.length; i++) if (!check(req[i])) { show(i); return; }
+    err.hidden = true;
+    form.elements.youtube_channel.value = ytFix(val("youtube_channel"));
+    var site = form.elements.church_website, logo = form.elements.logo_link;
+    [site, logo].forEach(function (el) { var v = el.value.trim(); if (v && !/^https?:\/\//i.test(v)) el.value = "https://" + v; });
+    var data = {};
+    new FormData(form).forEach(function (v, k) {
+      if (["access_key", "botcheck", "ptp_data", "subject", "from_name"].indexOf(k) === -1) data[k] = v;
     });
-});
+    data.submitted_at = new Date().toISOString();
+    document.getElementById("ptp_data").value = "PTP1:" + btoa(unescape(encodeURIComponent(JSON.stringify(data)))) + ":END";
+    var label = send.textContent; send.disabled = true; send.textContent = "Sending…";
+    function ok() {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      fillSummary();
+      steps.forEach(function (s) { s.classList.remove("on"); });
+      sent.hidden = false; sent.classList.add("on"); form.classList.add("is-sent");
+      segs.forEach(function (sg) { sg.className = "full"; });
+      count.textContent = "Sent"; live.textContent = "Sent. Your free sample is on its way.";
+      send.disabled = false; send.textContent = label;
+      setTimeout(function () { sent.querySelector("h2").focus(); }, 50);
+    }
+    function fail(m) {
+      err.hidden = false;
+      err.textContent = "That didn't go through (" + m + "). Please try again, or email joelspulpittopost@gmail.com.";
+      send.disabled = false; send.textContent = label;
+    }
+    if (PREVIEW) { setTimeout(ok, 900); return; }   // preview: nothing is sent
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d.success) ok(); else fail(d.message || "Something went wrong"); })
+      .catch(function (x) { fail(x.message); });
+  });
+
+  show(restore() || 0, false);
+})();
 </script></main><footer class="foot"><div class="wrap">
   <div><a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#14213D"/><g fill="#C98A1B" transform="translate(14 14) scale(.72)"><path d="M50 10L63 25H55.5V46H44.5V25H37Z"/><path d="M12 52Q30 46 47 54V86Q30 78 12 84Z"/><path d="M88 52Q70 46 53 54V86Q70 78 88 84Z"/></g></svg><span>Pulpit <em>to</em> Post</span></a><address>3564 Avalon Park E Blvd, Ste 1-A1032, Orlando, FL 32828<br><a href="mailto:joelspulpittopost@gmail.com">joelspulpittopost@gmail.com</a></address><p style="margin-top:14px">© 2026 Pulpit to Post</p></div>
   <nav aria-label="Footer"><a href="setup.html">Free sample</a><a data-stripe="portal" href="#">Manage subscription</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
